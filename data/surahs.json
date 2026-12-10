@@ -1,0 +1,914 @@
+[
+  {
+    "number": 1,
+    "nameAr": "الفاتحة",
+    "nameEn": "Al-Faatiha",
+    "versesCount": 7,
+    "revelationType": "makki",
+    "juzNumber": 1
+  },
+  {
+    "number": 2,
+    "nameAr": "البقرة",
+    "nameEn": "Al-Baqara",
+    "versesCount": 286,
+    "revelationType": "madani",
+    "juzNumber": 1
+  },
+  {
+    "number": 3,
+    "nameAr": "آل عمران",
+    "nameEn": "Aal-i-Imraan",
+    "versesCount": 200,
+    "revelationType": "madani",
+    "juzNumber": 3
+  },
+  {
+    "number": 4,
+    "nameAr": "النساء",
+    "nameEn": "An-Nisaa",
+    "versesCount": 176,
+    "revelationType": "madani",
+    "juzNumber": 4
+  },
+  {
+    "number": 5,
+    "nameAr": "المائدة",
+    "nameEn": "Al-Maaida",
+    "versesCount": 120,
+    "revelationType": "madani",
+    "juzNumber": 6
+  },
+  {
+    "number": 6,
+    "nameAr": "الأنعام",
+    "nameEn": "Al-An'aam",
+    "versesCount": 165,
+    "revelationType": "makki",
+    "juzNumber": 7
+  },
+  {
+    "number": 7,
+    "nameAr": "الأعراف",
+    "nameEn": "Al-A'raaf",
+    "versesCount": 206,
+    "revelationType": "makki",
+    "juzNumber": 8
+  },
+  {
+    "number": 8,
+    "nameAr": "الأنفال",
+    "nameEn": "Al-Anfaal",
+    "versesCount": 75,
+    "revelationType": "madani",
+    "juzNumber": 9
+  },
+  {
+    "number": 9,
+    "nameAr": "التوبة",
+    "nameEn": "At-Tawba",
+    "versesCount": 129,
+    "revelationType": "madani",
+    "juzNumber": 10
+  },
+  {
+    "number": 10,
+    "nameAr": "يونس",
+    "nameEn": "Yunus",
+    "versesCount": 109,
+    "revelationType": "makki",
+    "juzNumber": 11
+  },
+  {
+    "number": 11,
+    "nameAr": "هود",
+    "nameEn": "Hud",
+    "versesCount": 123,
+    "revelationType": "makki",
+    "juzNumber": 11
+  },
+  {
+    "number": 12,
+    "nameAr": "يوسف",
+    "nameEn": "Yusuf",
+    "versesCount": 111,
+    "revelationType": "makki",
+    "juzNumber": 12
+  },
+  {
+    "number": 13,
+    "nameAr": "الرعد",
+    "nameEn": "Ar-Ra'd",
+    "versesCount": 43,
+    "revelationType": "madani",
+    "juzNumber": 13
+  },
+  {
+    "number": 14,
+    "nameAr": "ابراهيم",
+    "nameEn": "Ibrahim",
+    "versesCount": 52,
+    "revelationType": "makki",
+    "juzNumber": 13
+  },
+  {
+    "number": 15,
+    "nameAr": "الحجر",
+    "nameEn": "Al-Hijr",
+    "versesCount": 99,
+    "revelationType": "makki",
+    "juzNumber": 14
+  },
+  {
+    "number": 16,
+    "nameAr": "النحل",
+    "nameEn": "An-Nahl",
+    "versesCount": 128,
+    "revelationType": "makki",
+    "juzNumber": 14
+  },
+  {
+    "number": 17,
+    "nameAr": "الإسراء",
+    "nameEn": "Al-Israa",
+    "versesCount": 111,
+    "revelationType": "makki",
+    "juzNumber": 15
+  },
+  {
+    "number": 18,
+    "nameAr": "الكهف",
+    "nameEn": "Al-Kahf",
+    "versesCount": 110,
+    "revelationType": "makki",
+    "juzNumber": 15
+  },
+  {
+    "number": 19,
+    "nameAr": "مريم",
+    "nameEn": "Maryam",
+    "versesCount": 98,
+    "revelationType": "makki",
+    "juzNumber": 16
+  },
+  {
+    "number": 20,
+    "nameAr": "طه",
+    "nameEn": "Taa-Haa",
+    "versesCount": 135,
+    "revelationType": "makki",
+    "juzNumber": 16
+  },
+  {
+    "number": 21,
+    "nameAr": "الأنبياء",
+    "nameEn": "Al-Anbiyaa",
+    "versesCount": 112,
+    "revelationType": "makki",
+    "juzNumber": 17
+  },
+  {
+    "number": 22,
+    "nameAr": "الحج",
+    "nameEn": "Al-Hajj",
+    "versesCount": 78,
+    "revelationType": "madani",
+    "juzNumber": 17
+  },
+  {
+    "number": 23,
+    "nameAr": "المؤمنون",
+    "nameEn": "Al-Muminoon",
+    "versesCount": 118,
+    "revelationType": "makki",
+    "juzNumber": 18
+  },
+  {
+    "number": 24,
+    "nameAr": "النور",
+    "nameEn": "An-Noor",
+    "versesCount": 64,
+    "revelationType": "madani",
+    "juzNumber": 18
+  },
+  {
+    "number": 25,
+    "nameAr": "الفرقان",
+    "nameEn": "Al-Furqaan",
+    "versesCount": 77,
+    "revelationType": "makki",
+    "juzNumber": 18
+  },
+  {
+    "number": 26,
+    "nameAr": "الشعراء",
+    "nameEn": "Ash-Shu'araa",
+    "versesCount": 227,
+    "revelationType": "makki",
+    "juzNumber": 19
+  },
+  {
+    "number": 27,
+    "nameAr": "النمل",
+    "nameEn": "An-Naml",
+    "versesCount": 93,
+    "revelationType": "makki",
+    "juzNumber": 19
+  },
+  {
+    "number": 28,
+    "nameAr": "القصص",
+    "nameEn": "Al-Qasas",
+    "versesCount": 88,
+    "revelationType": "makki",
+    "juzNumber": 20
+  },
+  {
+    "number": 29,
+    "nameAr": "العنكبوت",
+    "nameEn": "Al-Ankaboot",
+    "versesCount": 69,
+    "revelationType": "makki",
+    "juzNumber": 20
+  },
+  {
+    "number": 30,
+    "nameAr": "الروم",
+    "nameEn": "Ar-Room",
+    "versesCount": 60,
+    "revelationType": "makki",
+    "juzNumber": 21
+  },
+  {
+    "number": 31,
+    "nameAr": "لقمان",
+    "nameEn": "Luqman",
+    "versesCount": 34,
+    "revelationType": "makki",
+    "juzNumber": 21
+  },
+  {
+    "number": 32,
+    "nameAr": "السجدة",
+    "nameEn": "As-Sajda",
+    "versesCount": 30,
+    "revelationType": "makki",
+    "juzNumber": 21
+  },
+  {
+    "number": 33,
+    "nameAr": "الأحزاب",
+    "nameEn": "Al-Ahzaab",
+    "versesCount": 73,
+    "revelationType": "madani",
+    "juzNumber": 21
+  },
+  {
+    "number": 34,
+    "nameAr": "سبإ",
+    "nameEn": "Saba",
+    "versesCount": 54,
+    "revelationType": "makki",
+    "juzNumber": 22
+  },
+  {
+    "number": 35,
+    "nameAr": "فاطر",
+    "nameEn": "Faatir",
+    "versesCount": 45,
+    "revelationType": "makki",
+    "juzNumber": 22
+  },
+  {
+    "number": 36,
+    "nameAr": "يس",
+    "nameEn": "Yaseen",
+    "versesCount": 83,
+    "revelationType": "makki",
+    "juzNumber": 22
+  },
+  {
+    "number": 37,
+    "nameAr": "الصافات",
+    "nameEn": "As-Saaffaat",
+    "versesCount": 182,
+    "revelationType": "makki",
+    "juzNumber": 23
+  },
+  {
+    "number": 38,
+    "nameAr": "ص",
+    "nameEn": "Saad",
+    "versesCount": 88,
+    "revelationType": "makki",
+    "juzNumber": 23
+  },
+  {
+    "number": 39,
+    "nameAr": "الزمر",
+    "nameEn": "Az-Zumar",
+    "versesCount": 75,
+    "revelationType": "makki",
+    "juzNumber": 23
+  },
+  {
+    "number": 40,
+    "nameAr": "غافر",
+    "nameEn": "Al-Ghaafir",
+    "versesCount": 85,
+    "revelationType": "makki",
+    "juzNumber": 24
+  },
+  {
+    "number": 41,
+    "nameAr": "فصلت",
+    "nameEn": "Fussilat",
+    "versesCount": 54,
+    "revelationType": "makki",
+    "juzNumber": 24
+  },
+  {
+    "number": 42,
+    "nameAr": "الشورى",
+    "nameEn": "Ash-Shura",
+    "versesCount": 53,
+    "revelationType": "makki",
+    "juzNumber": 25
+  },
+  {
+    "number": 43,
+    "nameAr": "الزخرف",
+    "nameEn": "Az-Zukhruf",
+    "versesCount": 89,
+    "revelationType": "makki",
+    "juzNumber": 25
+  },
+  {
+    "number": 44,
+    "nameAr": "الدخان",
+    "nameEn": "Ad-Dukhaan",
+    "versesCount": 59,
+    "revelationType": "makki",
+    "juzNumber": 25
+  },
+  {
+    "number": 45,
+    "nameAr": "الجاثية",
+    "nameEn": "Al-Jaathiya",
+    "versesCount": 37,
+    "revelationType": "makki",
+    "juzNumber": 25
+  },
+  {
+    "number": 46,
+    "nameAr": "الأحقاف",
+    "nameEn": "Al-Ahqaf",
+    "versesCount": 35,
+    "revelationType": "makki",
+    "juzNumber": 26
+  },
+  {
+    "number": 47,
+    "nameAr": "محمد",
+    "nameEn": "Muhammad",
+    "versesCount": 38,
+    "revelationType": "madani",
+    "juzNumber": 26
+  },
+  {
+    "number": 48,
+    "nameAr": "الفتح",
+    "nameEn": "Al-Fath",
+    "versesCount": 29,
+    "revelationType": "madani",
+    "juzNumber": 26
+  },
+  {
+    "number": 49,
+    "nameAr": "الحجرات",
+    "nameEn": "Al-Hujuraat",
+    "versesCount": 18,
+    "revelationType": "madani",
+    "juzNumber": 26
+  },
+  {
+    "number": 50,
+    "nameAr": "ق",
+    "nameEn": "Qaaf",
+    "versesCount": 45,
+    "revelationType": "makki",
+    "juzNumber": 26
+  },
+  {
+    "number": 51,
+    "nameAr": "الذاريات",
+    "nameEn": "Adh-Dhaariyat",
+    "versesCount": 60,
+    "revelationType": "makki",
+    "juzNumber": 26
+  },
+  {
+    "number": 52,
+    "nameAr": "الطور",
+    "nameEn": "At-Tur",
+    "versesCount": 49,
+    "revelationType": "makki",
+    "juzNumber": 27
+  },
+  {
+    "number": 53,
+    "nameAr": "النجم",
+    "nameEn": "An-Najm",
+    "versesCount": 62,
+    "revelationType": "makki",
+    "juzNumber": 27
+  },
+  {
+    "number": 54,
+    "nameAr": "القمر",
+    "nameEn": "Al-Qamar",
+    "versesCount": 55,
+    "revelationType": "makki",
+    "juzNumber": 27
+  },
+  {
+    "number": 55,
+    "nameAr": "الرحمن",
+    "nameEn": "Ar-Rahmaan",
+    "versesCount": 78,
+    "revelationType": "madani",
+    "juzNumber": 27
+  },
+  {
+    "number": 56,
+    "nameAr": "الواقعة",
+    "nameEn": "Al-Waaqia",
+    "versesCount": 96,
+    "revelationType": "makki",
+    "juzNumber": 27
+  },
+  {
+    "number": 57,
+    "nameAr": "الحديد",
+    "nameEn": "Al-Hadid",
+    "versesCount": 29,
+    "revelationType": "madani",
+    "juzNumber": 27
+  },
+  {
+    "number": 58,
+    "nameAr": "المجادلة",
+    "nameEn": "Al-Mujaadila",
+    "versesCount": 22,
+    "revelationType": "madani",
+    "juzNumber": 28
+  },
+  {
+    "number": 59,
+    "nameAr": "الحشر",
+    "nameEn": "Al-Hashr",
+    "versesCount": 24,
+    "revelationType": "madani",
+    "juzNumber": 28
+  },
+  {
+    "number": 60,
+    "nameAr": "الممتحنة",
+    "nameEn": "Al-Mumtahana",
+    "versesCount": 13,
+    "revelationType": "madani",
+    "juzNumber": 28
+  },
+  {
+    "number": 61,
+    "nameAr": "الصف",
+    "nameEn": "As-Saff",
+    "versesCount": 14,
+    "revelationType": "madani",
+    "juzNumber": 28
+  },
+  {
+    "number": 62,
+    "nameAr": "الجمعة",
+    "nameEn": "Al-Jumu'a",
+    "versesCount": 11,
+    "revelationType": "madani",
+    "juzNumber": 28
+  },
+  {
+    "number": 63,
+    "nameAr": "المنافقون",
+    "nameEn": "Al-Munaafiqoon",
+    "versesCount": 11,
+    "revelationType": "madani",
+    "juzNumber": 28
+  },
+  {
+    "number": 64,
+    "nameAr": "التغابن",
+    "nameEn": "At-Taghaabun",
+    "versesCount": 18,
+    "revelationType": "madani",
+    "juzNumber": 28
+  },
+  {
+    "number": 65,
+    "nameAr": "الطلاق",
+    "nameEn": "At-Talaaq",
+    "versesCount": 12,
+    "revelationType": "madani",
+    "juzNumber": 28
+  },
+  {
+    "number": 66,
+    "nameAr": "التحريم",
+    "nameEn": "At-Tahrim",
+    "versesCount": 12,
+    "revelationType": "madani",
+    "juzNumber": 28
+  },
+  {
+    "number": 67,
+    "nameAr": "الملك",
+    "nameEn": "Al-Mulk",
+    "versesCount": 30,
+    "revelationType": "makki",
+    "juzNumber": 29
+  },
+  {
+    "number": 68,
+    "nameAr": "القلم",
+    "nameEn": "Al-Qalam",
+    "versesCount": 52,
+    "revelationType": "makki",
+    "juzNumber": 29
+  },
+  {
+    "number": 69,
+    "nameAr": "الحاقة",
+    "nameEn": "Al-Haaqqa",
+    "versesCount": 52,
+    "revelationType": "makki",
+    "juzNumber": 29
+  },
+  {
+    "number": 70,
+    "nameAr": "المعارج",
+    "nameEn": "Al-Ma'aarij",
+    "versesCount": 44,
+    "revelationType": "makki",
+    "juzNumber": 29
+  },
+  {
+    "number": 71,
+    "nameAr": "نوح",
+    "nameEn": "Nooh",
+    "versesCount": 28,
+    "revelationType": "makki",
+    "juzNumber": 29
+  },
+  {
+    "number": 72,
+    "nameAr": "الجن",
+    "nameEn": "Al-Jinn",
+    "versesCount": 28,
+    "revelationType": "makki",
+    "juzNumber": 29
+  },
+  {
+    "number": 73,
+    "nameAr": "المزمل",
+    "nameEn": "Al-Muzzammil",
+    "versesCount": 20,
+    "revelationType": "makki",
+    "juzNumber": 29
+  },
+  {
+    "number": 74,
+    "nameAr": "المدثر",
+    "nameEn": "Al-Muddaththir",
+    "versesCount": 56,
+    "revelationType": "makki",
+    "juzNumber": 29
+  },
+  {
+    "number": 75,
+    "nameAr": "القيامة",
+    "nameEn": "Al-Qiyaama",
+    "versesCount": 40,
+    "revelationType": "makki",
+    "juzNumber": 29
+  },
+  {
+    "number": 76,
+    "nameAr": "الانسان",
+    "nameEn": "Al-Insaan",
+    "versesCount": 31,
+    "revelationType": "madani",
+    "juzNumber": 29
+  },
+  {
+    "number": 77,
+    "nameAr": "المرسلات",
+    "nameEn": "Al-Mursalaat",
+    "versesCount": 50,
+    "revelationType": "makki",
+    "juzNumber": 29
+  },
+  {
+    "number": 78,
+    "nameAr": "النبإ",
+    "nameEn": "An-Naba",
+    "versesCount": 40,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 79,
+    "nameAr": "النازعات",
+    "nameEn": "An-Naazi'aat",
+    "versesCount": 46,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 80,
+    "nameAr": "عبس",
+    "nameEn": "Abasa",
+    "versesCount": 42,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 81,
+    "nameAr": "التكوير",
+    "nameEn": "At-Takwir",
+    "versesCount": 29,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 82,
+    "nameAr": "الإنفطار",
+    "nameEn": "Al-Infitaar",
+    "versesCount": 19,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 83,
+    "nameAr": "المطففين",
+    "nameEn": "Al-Mutaffifin",
+    "versesCount": 36,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 84,
+    "nameAr": "الإنشقاق",
+    "nameEn": "Al-Inshiqaaq",
+    "versesCount": 25,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 85,
+    "nameAr": "البروج",
+    "nameEn": "Al-Burooj",
+    "versesCount": 22,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 86,
+    "nameAr": "الطارق",
+    "nameEn": "At-Taariq",
+    "versesCount": 17,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 87,
+    "nameAr": "الأعلى",
+    "nameEn": "Al-A'laa",
+    "versesCount": 19,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 88,
+    "nameAr": "الغاشية",
+    "nameEn": "Al-Ghaashiya",
+    "versesCount": 26,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 89,
+    "nameAr": "الفجر",
+    "nameEn": "Al-Fajr",
+    "versesCount": 30,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 90,
+    "nameAr": "البلد",
+    "nameEn": "Al-Balad",
+    "versesCount": 20,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 91,
+    "nameAr": "الشمس",
+    "nameEn": "Ash-Shams",
+    "versesCount": 15,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 92,
+    "nameAr": "الليل",
+    "nameEn": "Al-Lail",
+    "versesCount": 21,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 93,
+    "nameAr": "الضحى",
+    "nameEn": "Ad-Dhuhaa",
+    "versesCount": 11,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 94,
+    "nameAr": "الشرح",
+    "nameEn": "Ash-Sharh",
+    "versesCount": 8,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 95,
+    "nameAr": "التين",
+    "nameEn": "At-Tin",
+    "versesCount": 8,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 96,
+    "nameAr": "العلق",
+    "nameEn": "Al-Alaq",
+    "versesCount": 19,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 97,
+    "nameAr": "القدر",
+    "nameEn": "Al-Qadr",
+    "versesCount": 5,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 98,
+    "nameAr": "البينة",
+    "nameEn": "Al-Bayyina",
+    "versesCount": 8,
+    "revelationType": "madani",
+    "juzNumber": 30
+  },
+  {
+    "number": 99,
+    "nameAr": "الزلزلة",
+    "nameEn": "Az-Zalzala",
+    "versesCount": 8,
+    "revelationType": "madani",
+    "juzNumber": 30
+  },
+  {
+    "number": 100,
+    "nameAr": "العاديات",
+    "nameEn": "Al-Aadiyaat",
+    "versesCount": 11,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 101,
+    "nameAr": "القارعة",
+    "nameEn": "Al-Qaari'a",
+    "versesCount": 11,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 102,
+    "nameAr": "التكاثر",
+    "nameEn": "At-Takaathur",
+    "versesCount": 8,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 103,
+    "nameAr": "العصر",
+    "nameEn": "Al-Asr",
+    "versesCount": 3,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 104,
+    "nameAr": "الهمزة",
+    "nameEn": "Al-Humaza",
+    "versesCount": 9,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 105,
+    "nameAr": "الفيل",
+    "nameEn": "Al-Fil",
+    "versesCount": 5,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 106,
+    "nameAr": "قريش",
+    "nameEn": "Quraish",
+    "versesCount": 4,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 107,
+    "nameAr": "الماعون",
+    "nameEn": "Al-Maa'un",
+    "versesCount": 7,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 108,
+    "nameAr": "الكوثر",
+    "nameEn": "Al-Kawthar",
+    "versesCount": 3,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 109,
+    "nameAr": "الكافرون",
+    "nameEn": "Al-Kaafiroon",
+    "versesCount": 6,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 110,
+    "nameAr": "النصر",
+    "nameEn": "An-Nasr",
+    "versesCount": 3,
+    "revelationType": "madani",
+    "juzNumber": 30
+  },
+  {
+    "number": 111,
+    "nameAr": "المسد",
+    "nameEn": "Al-Masad",
+    "versesCount": 5,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 112,
+    "nameAr": "الإخلاص",
+    "nameEn": "Al-Ikhlaas",
+    "versesCount": 4,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 113,
+    "nameAr": "الفلق",
+    "nameEn": "Al-Falaq",
+    "versesCount": 5,
+    "revelationType": "makki",
+    "juzNumber": 30
+  },
+  {
+    "number": 114,
+    "nameAr": "الناس",
+    "nameEn": "An-Naas",
+    "versesCount": 6,
+    "revelationType": "makki",
+    "juzNumber": 30
+  }
+]

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="description" content="احفظ القرآن آيةً آية، واستمع إلى التلاوة، وراجع محفوظاتك يوميًا.">
+  <title>Quran Quest | رحلة الحفظ</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">انتقل إلى مساحة الحفظ</a>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M12 6.5C9.4 4.2 6.4 3.8 3 4.6v13.1c3.4-.9 6.4-.4 9 1.8 2.6-2.2 5.6-2.7 9-1.8V4.6c-3.4-.8-6.4-.4-9 1.9Zm0 0v13"/>
+      <path d="M6.3 8.5c1 .02 1.9.24 2.8.68m-2.8 2.5c1 .02 1.9.24 2.8.68m8.6-3.86c-1 .02-1.9.24-2.8.68m2.8 2.5c-1 .02-1.9.24-2.8.68"/>
+    </symbol>
+    <symbol id="icon-repeat" viewBox="0 0 24 24">
+      <path d="m16 4 4 4-4 4M20 8H7a4 4 0 0 0-4 4m5 8-4-4 4-4m-4 4h13a4 4 0 0 0 4-4"/>
+    </symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24">
+      <path d="M4 6h2m-2 6h2m-2 6h2M10 6h10m-10 6h10m-10 6h10"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.1 15.1 4.5 4.5"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="m12 3 2.8 5.7 6.3.9-4.55 4.4 1.08 6.3-5.63-3-5.63 3 1.08-6.3L2.9 9.6l6.3-.9L12 3Z"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1Z"/><path d="m9 10 2 2 4-4"/>
+    </symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg></span>
+        <div class="brand-copy">
+          <h1>رحلة الحفظ</h1>
+          <span>القرآن الكريم</span>
+        </div>
+      </div>
+      <nav class="workspace-nav" aria-label="مساحات التدريب">
+        <button id="quest-tab" class="nav-button" type="button" aria-controls="quest-view" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg>
+          <span>الحفظ</span>
+        </button>
+        <button id="review-tab" class="nav-button" type="button" aria-controls="review-view" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#icon-repeat"/></svg>
+          <span>المراجعة</span>
+          <span id="review-count" class="nav-count" aria-label="عدد الآيات المستحقة">٠</span>
+        </button>
+        <a id="library-toggle" class="nav-button library-jump" href="#library-panel">
+          <svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg>
+          <span>السور</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-layout" tabindex="-1">
+    <div class="workspace">
+      <section class="progress-strip" aria-label="تقدّم الحفظ">
+        <div class="progress-stat">
+          <span class="stat-icon stat-icon--green"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span>
+          <div class="stat-copy">
+            <span class="stat-label">الآيات المحفوظة</span>
+            <strong id="memorized-count">٠</strong>
+          </div>
+        </div>
+        <div class="progress-stat">
+          <span class="stat-icon stat-icon--gold"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></span>
+          <div class="stat-copy">
+            <span class="stat-label">النقاط</span>
+            <strong id="total-points">٠</strong>
+          </div>
+        </div>
+        <div class="progress-stat progress-stat--goal">
+          <span class="stat-icon stat-icon--green"><svg class="icon" aria-hidden="true"><use href="#icon-target"/></svg></span>
+          <div class="stat-copy">
+            <span class="stat-label">هدف اليوم</span>
+            <strong id="challenge-value">٠ من ٣</strong>
+            <progress id="challenge-progress" value="0" max="3" aria-label="آيات من هدف اليوم">٠ من ٣</progress>
+          </div>
+        </div>
+      </section>
+      <div class="panel activity-panel">
+        <section id="quest-view" aria-label="الحفظ والتسميع" tabindex="-1">
+          <div class="empty-state"><h2>جارٍ تحميل السور</h2></div>
+        </section>
+        <section id="review-view" aria-label="المراجعة اليومية" tabindex="-1" hidden></section>
+        <noscript><p class="inline-note">فعّل JavaScript لعرض الآيات وحفظ تقدّمك في المتصفح.</p></noscript>
+      </div>
+      <p id="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+
+    <aside id="library-panel" class="panel library-panel" aria-labelledby="library-title" tabindex="-1">
+      <div class="library-header">
+        <div class="library-heading">
+          <span class="library-icon"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg></span>
+          <h2 id="library-title">سور القرآن</h2>
+        </div>
+        <label class="search-field" for="surah-search">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+          <span class="sr-only">ابحث باسم السورة أو رقمها</span>
+          <input id="surah-search" type="search" placeholder="اسم السورة أو رقمها" autocomplete="off" enterkeyhint="search" spellcheck="false" aria-controls="surah-list">
+        </label>
+      </div>
+      <div id="surah-list" class="surah-list" aria-label="قائمة السور">
+        <p class="inline-note">جارٍ تحميل القائمة…</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>يُحفظ تقدّمك في هذا المتصفح.</p>
+    <p><a href="https://tanzil.net/">نص القرآن من مشروع تنزيل</a><span aria-hidden="true"> · </span><a href="./data/TANZIL-LICENSE.txt">ترخيص النص</a><span aria-hidden="true"> · </span><a href="https://everyayah.com/" hreflang="en">تلاوات EveryAyah</a></p>
+  </footer>
+
+  <audio id="audio-player" preload="none" hidden></audio>
+</body>
+</html>
