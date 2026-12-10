@@ -4,18 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ff">
-  <meta name="description" content="رحلة لحفظ القرآن آيةً آية، مع التلاوة والتسميع والمراجعة اليومية.">
-  <title>Quran Quest | رحلة الحفظ</title>
+  <meta name="description" content="تاج الكرامة لعبة لحفظ القرآن. تضيء جوهرة في تاجك لكل آية تحفظها من أصل ٦٬٢٣٦ آية.">
+  <title>تاج الكرامة</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=companions-1">
-  <script type="module" src="./app.js?v=companions-1"></script>
+  <link rel="stylesheet" href="./styles.css?v=crown-1">
+  <script type="module" src="./app.js?v=crown-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">انتقل إلى محتوى الرحلة</a>
   <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-crown" viewBox="0 0 24 24">
+      <path d="M4.8 18.4 3 7.5l4.8 4.1L12 4.8l4.2 6.8L21 7.5l-1.8 10.9H4.8ZM7 21h10"/>
+      <path d="m12 12-1.4 2 1.4 2 1.4-2L12 12Z"/>
+    </symbol>
     <symbol id="icon-book" viewBox="0 0 24 24">
       <path d="M12 6.5C9.4 4.2 6.4 3.8 3 4.6v13.1c3.4-.9 6.4-.4 9 1.8 2.6-2.2 5.6-2.7 9-1.8V4.6c-3.4-.8-6.4-.4-9 1.9Zm0 0v13"/>
       <path d="M6.3 8.5c1 .02 1.9.24 2.8.68m-2.8 2.5c1 .02 1.9.24 2.8.68m8.6-3.86c-1 .02-1.9.24-2.8.68m2.8 2.5c-1 .02-1.9.24-2.8.68"/>
@@ -49,13 +53,13 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg></span>
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-crown"/></svg></span>
         <div class="brand-copy">
-          <h1>رحلة الحفظ</h1>
-          <span dir="ltr">Quran Quest</span>
+          <h1>تاج الكرامة</h1>
+          <span>القرآن الكريم</span>
         </div>
       </div>
-      <nav class="workspace-nav" aria-label="أقسام رحلة الحفظ">
+      <nav class="workspace-nav" aria-label="أقسام تاج الكرامة">
         <button id="journey-tab" class="nav-button" type="button" aria-controls="journey-view" aria-pressed="true">
           <svg class="icon" aria-hidden="true"><use href="#icon-map"/></svg><span>الرحلة</span>
         </button>
@@ -79,6 +83,21 @@
         <div class="hero-copy"><h2>رحلتك مع القرآن</h2></div>
       </section>
       <div class="journey-layout">
+        <section id="crown-panel" class="panel crown-panel" aria-labelledby="crown-title" tabindex="-1">
+          <div class="section-heading">
+            <span class="section-icon section-icon--gold"><svg class="icon" aria-hidden="true"><use href="#icon-crown"/></svg></span>
+            <h2 id="crown-title">تاجك</h2>
+          </div>
+          <div class="crown-art">
+            <canvas id="crown-canvas" width="560" height="320" role="img" aria-label="رسم تاج الكرامة">تاج الكرامة</canvas>
+          </div>
+          <p class="crown-counter">
+            <strong id="crown-count">٠</strong>
+            <span>من <b id="crown-total">٦٬٢٣٦</b> جوهرة</span>
+          </p>
+          <progress id="crown-progress" value="0" max="6236" aria-label="الجواهر المكتسبة في التاج" aria-describedby="crown-caption">٠ من ٦٬٢٣٦</progress>
+          <p id="crown-caption" class="crown-caption">تضيء جوهرة لكل آية تحفظها.</p>
+        </section>
         <div class="journey-main">
           <section class="panel map-panel" aria-labelledby="map-title">
             <div class="section-heading">

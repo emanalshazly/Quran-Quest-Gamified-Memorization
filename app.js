@@ -7,6 +7,8 @@ import {
   recordReview,
 } from './progress.mjs';
 import { getJourney } from './journey.mjs';
+import { getCrownProgress, getGemIndex } from './crown.mjs';
+import { renderCrown } from './crown-view.mjs';
 
 const PROGRESS_KEY = 'quran-quest.web.progress.v1';
 const SETTINGS_KEY = 'quran-quest.web.settings.v1';
@@ -23,7 +25,7 @@ const COMPANIONS = {
     recall: 'جاهز؟ جرّب أن تقرأ الآية من ذاكرتك.',
     compare: 'قارن تلاوتك بالنص. كيف كان التسميع؟',
     review: 'لنسترجع آية حفظناها من قبل. جرّب تلاوتها أولًا.',
-    success: 'رائع! اقتربت خطوة من نجمة السورة.',
+    success: 'رائع! كل آية تحفظها تضيء جوهرة في تاجك.',
     reviewSuccess: 'أحسنت التذكّر! صارت الآية أثبت في ذاكرتك.',
     encouragement: 'المحاولة جزء من الحفظ. لنقرأها معًا مرة أخرى.',
   },
@@ -35,12 +37,13 @@ const COMPANIONS = {
     compare: 'اقرأ النص مرة أخرى وفكّر في الكلمات التي تذكّرتها.',
     review: 'جميل أنك عدت للمراجعة. سمّع الآية قبل أن تظهرها.',
     success: 'أحسنت! لنحتفظ بهذا الإنجاز ونواصل الرحلة.',
-    reviewSuccess: 'رائع! اكتملت هذه المراجعة وأضأت خطوة في رحلتك.',
+    reviewSuccess: 'رائع! اكتملت هذه المراجعة وثبّتت الآية في ذاكرتك.',
     encouragement: 'لا بأس. سنقرأ الآية ونحاول تذكّرها من جديد.',
   },
 };
 
 const number = new Intl.NumberFormat('ar-EG', { useGrouping: false }).format;
+const gemNumber = new Intl.NumberFormat('ar-EG').format;
 const element = (id) => document.getElementById(id);
 const search = element('surah-search');
 const library = element('surah-list');
@@ -51,6 +54,9 @@ const libraryPanel = element('library-panel');
 const journeyHero = element('journey-hero');
 const journeyMap = element('journey-map');
 const journeyAwards = element('journey-awards');
+const crownPanel = element('crown-panel');
+const crownCanvas = element('crown-canvas');
+const crownCaption = element('crown-caption');
 const companionOptions = element('companion-options');
 const guide = element('companion-guide');
 const questTab = element('quest-tab');
@@ -102,11 +108,14 @@ const state = {
   reviewRevealed: false,
   companion: Object.hasOwn(COMPANIONS, storedSettings?.companion) ? storedSettings.companion : 'adam',
   guideMoment: null,
+  latestGem: null,
   reciter: Object.hasOwn(RECITERS, storedSettings?.reciter) ? storedSettings.reciter : 'minshawi',
   progress: normalizeProgress(readStorage(PROGRESS_KEY) ?? createProgress()),
 };
 
 const cachedSurahs = new Map();
+let crownProgress = getCrownProgress(state.progress, state.surahs);
+let crownFrame = null;
 let surahRequest = 0;
 let reviewRequest = 0;
 
@@ -178,6 +187,28 @@ function renderSummary() {
   element('review-count').textContent = number(due);
   element('challenge-value').textContent = goal.completed ? 'اكتمل' : `${number(goal.count)} من ${number(goal.target)}`;
   element('challenge-progress').value = goal.count;
+  updateCrown();
+}
+
+function queueCrownPaint() {
+  if (crownFrame !== null) return;
+  crownFrame = requestAnimationFrame(() => {
+    crownFrame = null;
+    if (!journey.hidden) renderCrown(crownCanvas, { ...crownProgress, latest: state.latestGem });
+  });
+}
+
+function updateCrown() {
+  crownProgress = getCrownProgress(state.progress, state.surahs);
+  const { total, earned } = crownProgress;
+  element('crown-count').textContent = gemNumber(earned);
+  element('crown-total').textContent = gemNumber(total);
+  const indicator = element('crown-progress');
+  indicator.max = total;
+  indicator.value = earned;
+  crownCanvas.setAttribute('aria-label', `التاج: ${gemNumber(earned)} من ${gemNumber(total)} جوهرة مضاءة`);
+  crownCaption.textContent = earned === total ? 'أكملت كل جواهر تاج الكرامة!' : 'كل آية تحفظها تُضيء جوهرة في تاجك.';
+  queueCrownPaint();
 }
 
 function renderTabs() {
@@ -209,7 +240,7 @@ function renderJourney() {
   const { next, stops, completedCount, total, awards } = getJourney(state.progress, state.surahs);
   const mapCount = element('journey-count');
   if (mapCount) mapCount.textContent = total ? `${number(completedCount)} من ${number(total)} محطات` : '';
-  let title = 'رحلة الحفظ';
+  let title = 'تاج الكرامة';
   let detail = 'استمع إلى الآية، ثم جرّب تسميعها لرفيقك.';
   let action = '';
   if (next) {
@@ -233,7 +264,9 @@ function renderJourney() {
       <div class="hero-actions">${action}
         <button class="button-secondary" type="button" data-action="choose-companion"
           aria-controls="companion-options" aria-label="اختيار رفيق الرحلة، رفيقك الآن ${COMPANIONS[state.companion].name}">
-          رفيقي ${COMPANIONS[state.companion].name}</button></div></div>
+          رفيقي ${COMPANIONS[state.companion].name}</button></div>
+      <button class="hero-crown-link" type="button" data-action="view-crown" aria-controls="crown-panel">
+        <span aria-hidden="true">◆</span> شاهد تاجك</button></div>
     <div class="hero-characters" aria-hidden="true">
       ${companionImage('adam', 'hero-character hero-character--adam', 'width="493" height="740"')}
       ${companionImage('noor', 'hero-character hero-character--noor', 'width="493" height="740"')}
@@ -275,6 +308,11 @@ function renderGuide() {
 function verseText(verse, showBismillah = true) {
   return `${showBismillah && verse.bismillah ? `<p class="basmala">${escape(verse.bismillah)}</p>` : ''}
     <p class="verse-arabic" data-verse-prompt lang="ar" tabindex="-1">${escape(verse.text)}</p>`;
+}
+
+function verseGem(earned) {
+  return `<span class="verse-gem" data-earned="${earned}"><span aria-hidden="true">◆</span>
+    ${earned ? 'جوهرة مضاءة' : 'جوهرة الآية'}</span>`;
 }
 
 function assessment(reviewing) {
@@ -327,7 +365,13 @@ function renderQuest() {
     else {
       const endOfSurah = state.index >= state.verses.length - 1;
       const nextStep = state.attemptResult === 'mission' || endOfSurah ? 'return-journey' : 'next';
-      content += `<p class="inline-note${state.attemptResult === 'mission' ? ' mission-reward' : ''}" role="status">${escape(state.attempt)}</p>
+      const earnedGem = state.attemptResult === 'saved' || state.attemptResult === 'mission';
+      const feedback = earnedGem
+        ? `<button type="button" class="inline-note gem-reward${state.attemptResult === 'mission' ? ' mission-reward' : ''}"
+          data-action="view-crown" aria-controls="crown-panel" aria-label="${escape(state.attempt)} شاهد تاجك">
+          <span aria-hidden="true">◆</span> ${escape(state.attempt)} <span aria-hidden="true">←</span></button>`
+        : `<p class="inline-note" role="status">${escape(state.attempt)}</p>`;
+      content += `${feedback}
         <div class="recall-actions">
           ${state.attemptResult ? `<button type="button" class="button-primary" data-action="${nextStep}" data-next-step>${nextStep === 'next' ? 'الآية التالية ←' : 'إلى خريطة الرحلة ←'}</button>` : ''}
           <button type="button" class="button-secondary" data-action="repeat-practice">أعد التسميع</button>
@@ -345,7 +389,7 @@ function renderQuest() {
   </div>
   <section class="verse-card" aria-label="الآية الحالية">
     <div class="verse-position"><span>الآية ${number(verse.number)} من ${number(state.verses.length)}</span>
-      ${memorized ? '<span class="memorized-marker">✓ محفوظة</span>' : ''}</div>
+      ${verseGem(Boolean(memorized))}</div>
     <div class="verse-body">${content}</div>
     <progress class="verse-progress" max="${state.verses.length}" value="${verse.number}" aria-label="موضع الآية في السورة"></progress>
   </section>
@@ -378,7 +422,7 @@ function renderReview() {
   if (state.reviewError) content = emptyState('تعذّر تحميل الآية', 'حاول الوصول إليها من جديد.', 'retry-review', 'إعادة المحاولة');
   else if (!state.reviewLoading && state.reviewVerse) {
     content = `<section class="verse-card" aria-label="آية المراجعة">
-      <div class="verse-position"><span>الآية ${number(state.reviewVerse.number)}</span></div>
+      <div class="verse-position"><span>الآية ${number(state.reviewVerse.number)}</span>${verseGem(true)}</div>
       <div class="verse-body">${state.reviewRevealed
     ? verseText(state.reviewVerse, false) + assessment(true) : recallPrompt('reveal-review')}</div>
     </section>`;
@@ -524,6 +568,12 @@ function showTab(tab) {
   renderSummary();
 }
 
+function showCrown() {
+  if (state.activeTab !== 'journey') showTab('journey');
+  queueCrownPaint();
+  crownPanel.focus();
+}
+
 function applyResult(result) {
   state.progress = result.progress;
   const persisted = writeStorage(PROGRESS_KEY, state.progress);
@@ -543,18 +593,19 @@ function submitPractice(quality) {
     const key = getVerseKey(state.selected.number, verse.number);
     const result = recordPractice(state.progress, key, quality);
     if (result.status === 'saved') {
+      state.latestGem = getGemIndex(state.surahs, key);
       const persisted = applyResult(result);
       const { stops } = getJourney(state.progress, state.surahs);
       const mission = stops.find((stop) => stop.surahNumber === state.selected.number && stop.complete);
-      state.attempt = mission ? `★ حصلت على نجمة سورة ${mission.nameAr}!`
-        : `حفظت الآية وربحت ${number(result.pointsEarned)} نقطة.`;
+      state.attempt = mission ? `أضأت جوهرة ونلت نجمة سورة ${mission.nameAr}!`
+        : `أضأت جوهرة في تاجك وربحت ${number(result.pointsEarned)} نقطة!`;
       state.attemptResult = mission ? 'mission' : 'saved';
       state.guideMoment = 'success';
       if (!persisted) message('التقدّم محفوظ خلال هذه الجلسة فقط. التخزين في المتصفح غير متاح.');
       else if (result.dailyGoalCompleted) message('أكملت تحدّي اليوم! حصلت على ٥٠ نقطة إضافية.');
     } else {
       state.attempt = 'هذه الآية ضمن محفوظاتك.';
-      state.attemptResult = 'saved';
+      state.attemptResult = 'already';
     }
   }
   renderQuest();
@@ -625,6 +676,7 @@ journey.addEventListener('click', (event) => {
   }
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (action === 'choose-companion') companionOptions.querySelector('[aria-pressed="true"]')?.focus();
+  if (action === 'view-crown') showCrown();
   if (action === 'open-library') showTab('library');
   if (action === 'retry-journey') initialize();
 });
@@ -639,6 +691,7 @@ quest.addEventListener('click', (event) => {
       journey.querySelector('.hero-actions button')?.focus();
       break;
     case 'play': playOrPause(); break;
+    case 'view-crown': showCrown(); break;
     case 'retry-quest':
       if (state.selected) selectSurah(state.selected.number);
       else initialize();
@@ -699,6 +752,9 @@ review.addEventListener('click', (event) => {
 });
 
 for (const type of ['play', 'pause', 'ended', 'error']) audio.addEventListener(type, updateAudioButton);
+
+if ('ResizeObserver' in window) new ResizeObserver(queueCrownPaint).observe(crownCanvas);
+else window.addEventListener('resize', queueCrownPaint);
 
 window.addEventListener('storage', (event) => {
   if (event.key !== PROGRESS_KEY) return;
