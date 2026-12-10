@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f1">
-  <meta name="description" content="احفظ القرآن آيةً آية، واستمع إلى التلاوة، وراجع محفوظاتك يوميًا.">
+  <meta name="theme-color" content="#f7f4ff">
+  <meta name="description" content="رحلة لحفظ القرآن آيةً آية، مع التلاوة والتسميع والمراجعة اليومية.">
   <title>Quran Quest | رحلة الحفظ</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=companions-1">
+  <script type="module" src="./app.js?v=companions-1"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">انتقل إلى مساحة الحفظ</a>
+  <a class="skip-link" href="#main-content">انتقل إلى محتوى الرحلة</a>
   <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="icon-book" viewBox="0 0 24 24">
       <path d="M12 6.5C9.4 4.2 6.4 3.8 3 4.6v13.1c3.4-.9 6.4-.4 9 1.8 2.6-2.2 5.6-2.7 9-1.8V4.6c-3.4-.8-6.4-.4-9 1.9Zm0 0v13"/>
@@ -38,6 +38,12 @@
     <symbol id="icon-target" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>
     </symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24">
+      <path d="m3.5 6 5.5-2 6 2 5.5-2v14l-5.5 2-6-2-5.5 2V6ZM9 4v14m6-12v14"/>
+    </symbol>
+    <symbol id="icon-friends" viewBox="0 0 24 24">
+      <circle cx="9" cy="8.2" r="3"/><path d="M3.5 19v-1.4A4.6 4.6 0 0 1 8.1 13h1.8a4.6 4.6 0 0 1 4.6 4.6V19m.1-13.7a3 3 0 0 1 0 5.7m2.3 2.5a4.6 4.6 0 0 1 3.6 4.4V19"/>
+    </symbol>
   </svg>
 
   <header class="site-header">
@@ -46,67 +52,94 @@
         <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg></span>
         <div class="brand-copy">
           <h1>رحلة الحفظ</h1>
-          <span>القرآن الكريم</span>
+          <span dir="ltr">Quran Quest</span>
         </div>
       </div>
-      <nav class="workspace-nav" aria-label="مساحات التدريب">
-        <button id="quest-tab" class="nav-button" type="button" aria-controls="quest-view" aria-pressed="true">
-          <svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg>
-          <span>الحفظ</span>
+      <nav class="workspace-nav" aria-label="أقسام رحلة الحفظ">
+        <button id="journey-tab" class="nav-button" type="button" aria-controls="journey-view" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#icon-map"/></svg><span>الرحلة</span>
+        </button>
+        <button id="quest-tab" class="nav-button" type="button" aria-controls="quest-view" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>الحفظ</span>
         </button>
         <button id="review-tab" class="nav-button" type="button" aria-controls="review-view" aria-pressed="false">
-          <svg class="icon" aria-hidden="true"><use href="#icon-repeat"/></svg>
-          <span>المراجعة</span>
-          <span id="review-count" class="nav-count" aria-label="عدد الآيات المستحقة">٠</span>
+          <svg class="icon" aria-hidden="true"><use href="#icon-repeat"/></svg><span>المراجعة</span>
+          <span id="review-count" class="nav-count">٠</span>
         </button>
-        <a id="library-toggle" class="nav-button library-jump" href="#library-panel">
-          <svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg>
-          <span>السور</span>
-        </a>
+        <button id="library-tab" class="nav-button" type="button" aria-controls="library-panel" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg><span>السور</span>
+        </button>
       </nav>
     </div>
   </header>
 
   <main id="main-content" class="app-layout" tabindex="-1">
-    <div class="workspace">
-      <section class="progress-strip" aria-label="تقدّم الحفظ">
-        <div class="progress-stat">
-          <span class="stat-icon stat-icon--green"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span>
-          <div class="stat-copy">
-            <span class="stat-label">الآيات المحفوظة</span>
-            <strong id="memorized-count">٠</strong>
-          </div>
-        </div>
-        <div class="progress-stat">
-          <span class="stat-icon stat-icon--gold"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></span>
-          <div class="stat-copy">
-            <span class="stat-label">النقاط</span>
-            <strong id="total-points">٠</strong>
-          </div>
-        </div>
-        <div class="progress-stat progress-stat--goal">
-          <span class="stat-icon stat-icon--green"><svg class="icon" aria-hidden="true"><use href="#icon-target"/></svg></span>
-          <div class="stat-copy">
-            <span class="stat-label">هدف اليوم</span>
-            <strong id="challenge-value">٠ من ٣</strong>
-            <progress id="challenge-progress" value="0" max="3" aria-label="آيات من هدف اليوم">٠ من ٣</progress>
-          </div>
-        </div>
+    <section id="journey-view" aria-label="الرحلة" tabindex="-1">
+      <section id="journey-hero" class="journey-hero" aria-label="المهمة التالية">
+        <div class="hero-copy"><h2>رحلتك مع القرآن</h2></div>
       </section>
-      <div class="panel activity-panel">
-        <section id="quest-view" aria-label="الحفظ والتسميع" tabindex="-1">
-          <div class="empty-state"><h2>جارٍ تحميل السور</h2></div>
-        </section>
-        <section id="review-view" aria-label="المراجعة اليومية" tabindex="-1" hidden></section>
-        <noscript><p class="inline-note">فعّل JavaScript لعرض الآيات وحفظ تقدّمك في المتصفح.</p></noscript>
+      <div class="journey-layout">
+        <div class="journey-main">
+          <section class="panel map-panel" aria-labelledby="map-title">
+            <div class="section-heading">
+              <span class="section-icon section-icon--violet"><svg class="icon" aria-hidden="true"><use href="#icon-map"/></svg></span>
+              <h2 id="map-title">محطّات الرحلة</h2>
+              <span id="journey-count" class="journey-count"></span>
+            </div>
+            <div id="journey-map" class="journey-map"></div>
+          </section>
+          <section class="panel awards-panel" aria-labelledby="awards-title">
+            <div class="section-heading">
+              <span class="section-icon section-icon--gold"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></span>
+              <h2 id="awards-title">أوسمة الرحلة</h2>
+            </div>
+            <div id="journey-awards" class="journey-awards"></div>
+          </section>
+        </div>
+        <aside class="journey-side" aria-label="تقدّمك ورفيقك">
+          <section class="panel today-panel" aria-labelledby="today-title">
+            <div class="section-heading">
+              <span class="section-icon section-icon--gold"><svg class="icon" aria-hidden="true"><use href="#icon-target"/></svg></span>
+              <h2 id="today-title">هدف اليوم</h2>
+            </div>
+            <div class="today-goal">
+              <strong id="challenge-value">٠ من ٣</strong>
+              <progress id="challenge-progress" value="0" max="3" aria-label="الآيات المُسمّعة من هدف اليوم">٠ من ٣</progress>
+            </div>
+            <dl class="today-totals" aria-label="تقدّم الحفظ">
+              <div>
+                <dt><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>آيات محفوظة</dt>
+                <dd id="memorized-count">٠</dd>
+              </div>
+              <div>
+                <dt><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg>النقاط</dt>
+                <dd id="total-points">٠</dd>
+              </div>
+            </dl>
+          </section>
+          <section class="panel companions-panel" aria-labelledby="companions-title">
+            <div class="section-heading">
+              <span class="section-icon section-icon--teal"><svg class="icon" aria-hidden="true"><use href="#icon-friends"/></svg></span>
+              <h2 id="companions-title">اختر رفيق الرحلة</h2>
+            </div>
+            <div id="companion-options" class="companion-options"></div>
+          </section>
+        </aside>
       </div>
-      <p id="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <div class="training-layout">
+      <section id="quest-view" class="panel activity-panel" aria-label="الحفظ والتسميع" tabindex="-1" hidden>
+        <div class="empty-state"><h2>جارٍ تحميل السور</h2></div>
+      </section>
+      <section id="review-view" class="panel activity-panel" aria-label="المراجعة اليومية" tabindex="-1" hidden></section>
+      <aside id="companion-guide" class="panel companion-guide" aria-label="رفيق الرحلة" aria-live="polite"></aside>
     </div>
 
-    <aside id="library-panel" class="panel library-panel" aria-labelledby="library-title" tabindex="-1">
+    <section id="library-panel" class="panel library-panel" aria-labelledby="library-title" tabindex="-1" hidden>
       <div class="library-header">
-        <div class="library-heading">
-          <span class="library-icon"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg></span>
+        <div class="section-heading">
+          <span class="section-icon section-icon--violet"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg></span>
           <h2 id="library-title">سور القرآن</h2>
         </div>
         <label class="search-field" for="surah-search">
@@ -118,7 +151,9 @@
       <div id="surah-list" class="surah-list" aria-label="قائمة السور">
         <p class="inline-note">جارٍ تحميل القائمة…</p>
       </div>
-    </aside>
+    </section>
+    <p id="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="inline-note">فعّل JavaScript لعرض الآيات وحفظ تقدّمك في المتصفح.</p></noscript>
   </main>
 
   <footer class="site-footer">

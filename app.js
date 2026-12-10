@@ -6,6 +6,7 @@ import {
   recordPractice,
   recordReview,
 } from './progress.mjs';
+import { getJourney } from './journey.mjs';
 
 const PROGRESS_KEY = 'quran-quest.web.progress.v1';
 const SETTINGS_KEY = 'quran-quest.web.settings.v1';
@@ -14,6 +15,30 @@ const RECITERS = {
   abdulbasit: { name: 'عبد الباسط عبد الصمد', folder: 'Abdul_Basit_Murattal_64kbps' },
   maher: { name: 'ماهر المعيقلي', folder: 'MaherAlMuaiqly128kbps' },
 };
+const COMPANIONS = {
+  adam: {
+    name: 'آدم',
+    description: 'خطوة صغيرة، ثم مغامرة جديدة!',
+    study: 'استمع للآية وردّدها معي. خذ وقتك!',
+    recall: 'جاهز؟ جرّب أن تقرأ الآية من ذاكرتك.',
+    compare: 'قارن تلاوتك بالنص. كيف كان التسميع؟',
+    review: 'لنسترجع آية حفظناها من قبل. جرّب تلاوتها أولًا.',
+    success: 'رائع! اقتربت خطوة من نجمة السورة.',
+    reviewSuccess: 'أحسنت التذكّر! صارت الآية أثبت في ذاكرتك.',
+    encouragement: 'المحاولة جزء من الحفظ. لنقرأها معًا مرة أخرى.',
+  },
+  noor: {
+    name: 'نور',
+    description: 'نحفظ بهدوء، آيةً كل مرة.',
+    study: 'استمع بهدوء، ثم ردّد الكلمات التي سمعتها.',
+    recall: 'تذكّر بداية الآية وسمّعها بصوتك، على مهل.',
+    compare: 'اقرأ النص مرة أخرى وفكّر في الكلمات التي تذكّرتها.',
+    review: 'جميل أنك عدت للمراجعة. سمّع الآية قبل أن تظهرها.',
+    success: 'أحسنت! لنحتفظ بهذا الإنجاز ونواصل الرحلة.',
+    reviewSuccess: 'رائع! اكتملت هذه المراجعة وأضأت خطوة في رحلتك.',
+    encouragement: 'لا بأس. سنقرأ الآية ونحاول تذكّرها من جديد.',
+  },
+};
 
 const number = new Intl.NumberFormat('ar-EG', { useGrouping: false }).format;
 const element = (id) => document.getElementById(id);
@@ -21,8 +46,17 @@ const search = element('surah-search');
 const library = element('surah-list');
 const quest = element('quest-view');
 const review = element('review-view');
+const journey = element('journey-view');
+const libraryPanel = element('library-panel');
+const journeyHero = element('journey-hero');
+const journeyMap = element('journey-map');
+const journeyAwards = element('journey-awards');
+const companionOptions = element('companion-options');
+const guide = element('companion-guide');
 const questTab = element('quest-tab');
 const reviewTab = element('review-tab');
+const journeyTab = element('journey-tab');
+const libraryTab = element('library-tab');
 const audio = element('audio-player');
 
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
@@ -56,15 +90,18 @@ const state = {
   index: 0,
   loading: true,
   loadError: false,
-  activeTab: 'quest',
+  activeTab: 'journey',
   mode: 'study',
   revealed: false,
   attempt: null,
+  attemptResult: null,
   reviewKey: null,
   reviewVerse: null,
   reviewLoading: false,
   reviewError: false,
   reviewRevealed: false,
+  companion: Object.hasOwn(COMPANIONS, storedSettings?.companion) ? storedSettings.companion : 'adam',
+  guideMoment: null,
   reciter: Object.hasOwn(RECITERS, storedSettings?.reciter) ? storedSettings.reciter : 'minshawi',
   progress: normalizeProgress(readStorage(PROGRESS_KEY) ?? createProgress()),
 };
@@ -92,6 +129,7 @@ async function loadVerses(surahNumber) {
 
 function saveSettings() {
   writeStorage(SETTINGS_KEY, {
+    companion: state.companion,
     reciter: state.reciter,
     surah: state.selected?.number,
     verseIndex: state.index,
@@ -143,12 +181,95 @@ function renderSummary() {
 }
 
 function renderTabs() {
-  const inReview = state.activeTab === 'review';
-  quest.hidden = inReview;
-  review.hidden = !inReview;
-  for (const [tab, selected] of [[questTab, !inReview], [reviewTab, inReview]]) {
+  for (const [name, panel, tab] of [
+    ['journey', journey, journeyTab], ['quest', quest, questTab],
+    ['review', review, reviewTab], ['library', libraryPanel, libraryTab],
+  ]) {
+    const selected = state.activeTab === name;
+    panel.hidden = !selected;
     tab.setAttribute('aria-pressed', String(selected));
   }
+  renderGuide();
+}
+
+function companionImage(key, className, attributes = '') {
+  return `<img class="${className}" src="./assets/${key}.webp" alt="" ${attributes}>`;
+}
+
+function renderCompanions() {
+  companionOptions.innerHTML = Object.entries(COMPANIONS).map(([key, companion]) => `
+    <button type="button" class="companion-option" data-companion="${key}" aria-pressed="${state.companion === key}">
+      ${companionImage(key, 'companion-avatar', 'loading="lazy"')}
+      <span class="companion-copy"><strong class="companion-name">${companion.name}</strong>
+        <span class="companion-description">${companion.description}</span></span>
+    </button>`).join('');
+}
+
+function renderJourney() {
+  const { next, stops, completedCount, total, awards } = getJourney(state.progress, state.surahs);
+  const mapCount = element('journey-count');
+  if (mapCount) mapCount.textContent = total ? `${number(completedCount)} من ${number(total)} محطات` : '';
+  let title = 'رحلة الحفظ';
+  let detail = 'استمع إلى الآية، ثم جرّب تسميعها لرفيقك.';
+  let action = '';
+  if (next) {
+    title = `سورة ${escape(next.nameAr)}`;
+    detail = `${escape(next.title)} · الآية ${number(next.nextVerseIndex + 1)} من ${number(next.versesCount)}`;
+    action = `<button class="button-primary hero-start" type="button" data-mission="${next.surahNumber}">
+      ${next.memorizedCount ? 'تابع مهمّتي' : 'ابدأ مهمّتي'} <span aria-hidden="true">←</span></button>`;
+  } else if (stops.length) {
+    title = 'أكملت المحطات الست!';
+    detail = 'اختر سورة جديدة من المكتبة أو راجع ما حفظته.';
+    action = '<button class="button-primary hero-start" type="button" data-action="open-library">اختر سورة جديدة</button>';
+  } else if (state.loadError) {
+    detail = 'تعذّر تحميل السور. حاول مرة أخرى.';
+    action = '<button class="button-primary hero-start" type="button" data-action="retry-journey">إعادة المحاولة</button>';
+  } else {
+    detail = 'جارٍ تحميل المحطات…';
+  }
+
+  journeyHero.innerHTML = `<div class="hero-copy"><p class="hero-label"><span aria-hidden="true">✦</span> مهمّتك الآن</p>
+      <h2>${title}</h2><p class="hero-description">${detail}</p>
+      <div class="hero-actions">${action}
+        <button class="button-secondary" type="button" data-action="choose-companion"
+          aria-controls="companion-options" aria-label="اختيار رفيق الرحلة، رفيقك الآن ${COMPANIONS[state.companion].name}">
+          رفيقي ${COMPANIONS[state.companion].name}</button></div></div>
+    <div class="hero-characters" aria-hidden="true">
+      ${companionImage('adam', 'hero-character hero-character--adam', 'width="493" height="740"')}
+      ${companionImage('noor', 'hero-character hero-character--noor', 'width="493" height="740"')}
+    </div>`;
+
+  journeyMap.innerHTML = stops.map((stop) => `
+    <button type="button" class="journey-stop" data-mission="${stop.surahNumber}" data-state="${stop.status}"
+      ${stop.status === 'current' ? 'aria-current="step"' : ''}>
+      <span class="stop-icon" aria-hidden="true">${escape(stop.icon)}</span>
+      <span class="stop-copy"><span class="stop-title">${escape(stop.title)}</span>
+        <span class="stop-meta">سورة ${escape(stop.nameAr)}</span></span>
+      <span class="stop-reward" aria-label="${stop.complete ? 'اكتملت' : 'الآيات المحفوظة'}">${stop.complete ? '★' : `${number(stop.memorizedCount)}/${number(stop.versesCount)}`}</span>
+      <progress class="stop-progress" max="${stop.versesCount}" value="${stop.memorizedCount}" aria-label="تقدّم حفظ سورة ${escape(stop.nameAr)}"></progress>
+    </button>`).join('');
+
+  journeyAwards.innerHTML = awards.map((award) => `
+    <article class="journey-award" data-earned="${award.earned}">
+      <span class="award-icon" aria-hidden="true">${escape(award.icon)}</span>
+      <div class="award-copy"><strong>${escape(award.title)}</strong><span>${award.earned ? 'اكتسبتها!' : escape(award.description)}</span></div>
+    </article>`).join('');
+  renderCompanions();
+}
+
+function renderGuide() {
+  const isReview = state.activeTab === 'review';
+  guide.hidden = !isReview && state.activeTab !== 'quest';
+  if (guide.hidden) return;
+  if (isReview && !state.reviewKey && !getDueReviews(state.progress).length && !state.guideMoment) {
+    guide.hidden = true;
+    return;
+  }
+  const moment = state.guideMoment || (isReview ? (state.reviewRevealed ? 'compare' : 'review')
+    : state.mode === 'study' ? 'study' : state.revealed ? 'compare' : 'recall');
+  const companion = COMPANIONS[state.companion];
+  guide.innerHTML = `${companionImage(state.companion, 'guide-avatar')}
+    <div class="guide-copy"><strong>${companion.name}</strong><p>${companion[moment]}</p></div>`;
 }
 
 function verseText(verse, showBismillah = true) {
@@ -192,19 +313,26 @@ function renderQuest() {
   const memorized = state.progress.verses[getVerseKey(state.selected.number, verse.number)];
   const controls = `<div class="verse-controls">
     <button type="button" class="icon-button" data-action="prev" aria-label="الآية السابقة" ${state.index === 0 ? 'disabled' : ''}><span aria-hidden="true">→</span></button>
-    ${studying ? `<button type="button" class="play-button" data-action="play">استمع للتلاوة</button>
-      <label class="reciter-field"><span>القارئ</span><select id="reciter-select">
+    ${studying ? '<button type="button" class="play-button" data-action="play">استمع للتلاوة</button>' : ''}
+    <button type="button" class="icon-button" data-action="next" aria-label="الآية التالية" ${state.index >= state.verses.length - 1 ? 'disabled' : ''}><span aria-hidden="true">←</span></button>
+    ${studying ? `<label class="reciter-field"><span>القارئ</span><select id="reciter-select">
         ${Object.entries(RECITERS).map(([key, value]) => `<option value="${key}"${key === state.reciter ? ' selected' : ''}>${value.name}</option>`).join('')}
       </select></label>` : ''}
-    <button type="button" class="icon-button" data-action="next" aria-label="الآية التالية" ${state.index >= state.verses.length - 1 ? 'disabled' : ''}><span aria-hidden="true">←</span></button>
   </div>`;
 
   let content = verseText(verse);
   if (!studying) {
     if (!state.revealed) content = recallPrompt('reveal-practice');
     else if (!state.attempt) content += assessment(false);
-    else content += `<p class="inline-note">${escape(state.attempt)}</p>
-      <div class="recall-actions"><button type="button" class="button-secondary" data-action="repeat-practice">أعد التسميع</button></div>`;
+    else {
+      const endOfSurah = state.index >= state.verses.length - 1;
+      const nextStep = state.attemptResult === 'mission' || endOfSurah ? 'return-journey' : 'next';
+      content += `<p class="inline-note${state.attemptResult === 'mission' ? ' mission-reward' : ''}" role="status">${escape(state.attempt)}</p>
+        <div class="recall-actions">
+          ${state.attemptResult ? `<button type="button" class="button-primary" data-action="${nextStep}" data-next-step>${nextStep === 'next' ? 'الآية التالية ←' : 'إلى خريطة الرحلة ←'}</button>` : ''}
+          <button type="button" class="button-secondary" data-action="repeat-practice">أعد التسميع</button>
+        </div>`;
+    }
   }
 
   quest.innerHTML = `<div class="workspace-header">
@@ -223,6 +351,7 @@ function renderQuest() {
   </section>
   ${controls}`;
   updateAudioButton();
+  renderGuide();
 }
 
 function renderReview() {
@@ -260,7 +389,7 @@ function renderReview() {
 function updateAudioButton() {
   const playButton = quest.querySelector('[data-action="play"]');
   if (playButton) {
-    playButton.textContent = audio.paused ? '▶ استمع للتلاوة' : '⏸ أوقف التلاوة مؤقتًا';
+    playButton.textContent = audio.paused ? '▶︎ استمع للتلاوة' : '⏸︎ أوقف التلاوة مؤقتًا';
   }
 }
 
@@ -292,9 +421,11 @@ async function playOrPause() {
 function resetAttempt() {
   state.revealed = false;
   state.attempt = null;
+  state.attemptResult = null;
+  state.guideMoment = null;
 }
 
-async function selectSurah(surahNumber, verseIndex) {
+async function selectSurah(surahNumber, verseIndex, openQuest = true) {
   const surah = state.surahs.find((entry) => entry.number === surahNumber);
   if (!surah) return;
   const request = ++surahRequest;
@@ -304,7 +435,7 @@ async function selectSurah(surahNumber, verseIndex) {
   state.selected = surah;
   state.loading = true;
   state.loadError = false;
-  state.activeTab = 'quest';
+  if (openQuest) state.activeTab = 'quest';
   renderTabs();
   renderLibrary();
   renderQuest();
@@ -324,6 +455,17 @@ async function selectSurah(surahNumber, verseIndex) {
       state.loading = false;
       renderQuest();
     }
+  }
+}
+
+async function openMission(surahNumber) {
+  const { stops } = getJourney(state.progress, state.surahs);
+  const stop = stops.find((item) => item.surahNumber === surahNumber);
+  if (!stop) return;
+  state.mode = 'study';
+  await selectSurah(surahNumber, stop.nextVerseIndex);
+  if (state.activeTab === 'quest' && state.selected?.number === surahNumber) {
+    quest.querySelector('[data-verse-prompt]')?.focus();
   }
 }
 
@@ -349,6 +491,7 @@ async function selectReview(key) {
   state.reviewError = false;
   state.reviewLoading = !!requested;
   renderReview();
+  renderGuide();
   if (!requested) return;
 
   const [surahNumber, verseNumber] = requested.key.split(':').map(Number);
@@ -363,17 +506,20 @@ async function selectReview(key) {
     if (request === reviewRequest) {
       state.reviewLoading = false;
       renderReview();
+      renderGuide();
     }
   }
 }
 
 function showTab(tab) {
   message('');
+  state.guideMoment = null;
+  state.activeTab = tab;
+  if (tab !== 'quest') stopAudio();
   if (tab === 'review') {
-    stopAudio();
     selectReview(state.reviewKey);
   }
-  state.activeTab = tab;
+  if (tab === 'journey') renderJourney();
   renderTabs();
   renderSummary();
 }
@@ -383,25 +529,36 @@ function applyResult(result) {
   const persisted = writeStorage(PROGRESS_KEY, state.progress);
   renderSummary();
   renderLibrary();
+  renderJourney();
   return persisted;
 }
 
 function submitPractice(quality) {
   const verse = currentVerse();
   if (!state.revealed || !verse || state.attempt) return;
-  if (quality < 3) state.attempt = 'أعد قراءة الآية ثم سمّعها مجددًا.';
-  else {
+  if (quality < 3) {
+    state.attempt = 'أعد قراءة الآية ثم سمّعها مجددًا.';
+    state.guideMoment = 'encouragement';
+  } else {
     const key = getVerseKey(state.selected.number, verse.number);
     const result = recordPractice(state.progress, key, quality);
     if (result.status === 'saved') {
       const persisted = applyResult(result);
-      state.attempt = `أحسنت! حفظت الآية وربحت ${number(result.pointsEarned)} نقطة.`;
+      const { stops } = getJourney(state.progress, state.surahs);
+      const mission = stops.find((stop) => stop.surahNumber === state.selected.number && stop.complete);
+      state.attempt = mission ? `★ حصلت على نجمة سورة ${mission.nameAr}!`
+        : `حفظت الآية وربحت ${number(result.pointsEarned)} نقطة.`;
+      state.attemptResult = mission ? 'mission' : 'saved';
+      state.guideMoment = 'success';
       if (!persisted) message('التقدّم محفوظ خلال هذه الجلسة فقط. التخزين في المتصفح غير متاح.');
-      else message(result.dailyGoalCompleted ? 'أكملت تحدّي اليوم!' : state.attempt);
-    } else state.attempt = 'هذه الآية ضمن محفوظاتك.';
+      else if (result.dailyGoalCompleted) message('أكملت تحدّي اليوم! حصلت على ٥٠ نقطة إضافية.');
+    } else {
+      state.attempt = 'هذه الآية ضمن محفوظاتك.';
+      state.attemptResult = 'saved';
+    }
   }
   renderQuest();
-  quest.querySelector('[data-action="repeat-practice"]')?.focus({ preventScroll: true });
+  quest.querySelector('[data-next-step], [data-action="repeat-practice"]')?.focus({ preventScroll: true });
 }
 
 function submitReview(quality) {
@@ -409,6 +566,7 @@ function submitReview(quality) {
   const result = recordReview(state.progress, state.reviewKey, quality);
   if (result.status === 'saved') {
     const persisted = applyResult(result);
+    state.guideMoment = quality >= 3 ? 'reviewSuccess' : 'encouragement';
     if (!persisted) message('التقدّم محفوظ خلال هذه الجلسة فقط. التخزين في المتصفح غير متاح.');
     else if (result.dailyGoalCompleted) message('أكملت تحدّي اليوم!');
     else if (quality >= 3) message(`تمت المراجعة. ربحت ${number(result.pointsEarned)} نقاط.`);
@@ -420,35 +578,66 @@ function submitReview(quality) {
 async function initialize() {
   state.loading = true;
   state.loadError = false;
+  renderJourney();
   renderQuest();
   try {
     state.surahs = await readData('surahs.json');
     const preferred = state.surahs.find((entry) => entry.number === storedSettings?.surah);
     const initialSurah = preferred || state.surahs.find((entry) => entry.number === 112) || state.surahs[0];
     if (!initialSurah) throw new Error('No surahs');
-    await selectSurah(initialSurah.number, preferred ? storedSettings.verseIndex : undefined);
+    await selectSurah(initialSurah.number, preferred ? storedSettings.verseIndex : undefined, false);
   } catch {
     state.loading = false;
     state.loadError = true;
     renderQuest();
   }
   renderSummary();
+  renderJourney();
 }
 
 search.addEventListener('input', renderLibrary);
 library.addEventListener('click', (event) => {
   const button = event.target.closest('[data-surah]');
   if (!button) return;
-  selectSurah(Number(button.dataset.surah)).then(() => quest.querySelector('[data-verse-prompt]')?.focus());
+  state.mode = 'study';
+  selectSurah(Number(button.dataset.surah)).then(() => {
+    if (state.activeTab === 'quest') quest.querySelector('[data-verse-prompt]')?.focus();
+  });
 });
+journeyTab.addEventListener('click', () => showTab('journey'));
 questTab.addEventListener('click', () => showTab('quest'));
 reviewTab.addEventListener('click', () => showTab('review'));
+libraryTab.addEventListener('click', () => showTab('library'));
+
+journey.addEventListener('click', (event) => {
+  const mission = event.target.closest('[data-mission]');
+  if (mission) {
+    openMission(Number(mission.dataset.mission));
+    return;
+  }
+  const companion = event.target.closest('[data-companion]');
+  if (companion && Object.hasOwn(COMPANIONS, companion.dataset.companion)) {
+    state.companion = companion.dataset.companion;
+    saveSettings();
+    renderJourney();
+    companionOptions.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    return;
+  }
+  const action = event.target.closest('[data-action]')?.dataset.action;
+  if (action === 'choose-companion') companionOptions.querySelector('[aria-pressed="true"]')?.focus();
+  if (action === 'open-library') showTab('library');
+  if (action === 'retry-journey') initialize();
+});
 
 quest.addEventListener('click', (event) => {
   const button = event.target.closest('[data-action]');
   switch (button?.dataset.action) {
     case 'prev': moveVerse(-1); break;
     case 'next': moveVerse(1); break;
+    case 'return-journey':
+      showTab('journey');
+      journey.querySelector('.hero-actions button')?.focus();
+      break;
     case 'play': playOrPause(); break;
     case 'retry-quest':
       if (state.selected) selectSurah(state.selected.number);
@@ -489,6 +678,7 @@ quest.addEventListener('change', (event) => {
 review.addEventListener('click', (event) => {
   const choice = event.target.closest('[data-review]');
   if (choice) {
+    state.guideMoment = null;
     selectReview(choice.dataset.review);
     return;
   }
@@ -498,7 +688,9 @@ review.addEventListener('click', (event) => {
     case 'retry-review': selectReview(state.reviewKey); break;
     case 'reveal-review':
       state.reviewRevealed = true;
+      state.guideMoment = null;
       renderReview();
+      renderGuide();
       review.querySelector('[data-verse-prompt]')?.focus({ preventScroll: true });
       break;
     case 'grade-review': submitReview(Number(button.dataset.quality)); break;
@@ -513,6 +705,7 @@ window.addEventListener('storage', (event) => {
   state.progress = normalizeProgress(event.newValue);
   renderSummary();
   renderLibrary();
+  renderJourney();
   renderQuest();
   if (state.activeTab === 'review') selectReview(state.reviewKey);
 });
@@ -520,6 +713,7 @@ window.addEventListener('storage', (event) => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   renderSummary();
+  if (state.activeTab === 'journey') renderJourney();
   if (state.activeTab === 'review' && !state.reviewRevealed) selectReview(state.reviewKey);
 });
 
